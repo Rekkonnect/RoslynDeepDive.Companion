@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>RoslynDeepDive.Companion.Lessons.TestFixtureApis</RootNamespace>
+    <!-- The analyzer type is test input for the fixture, not a shipped compiler
+         extension. The test-only package graph also pins an old
+         System.Security.Cryptography.Pkcs with published advisories. -->
+    <NoWarn>$(NoWarn);NU1902;NU1903;RS1036;RS1038;RS1041;RS2008</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Analyzer.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Shared\RoslynDeepDive.Companion.Roslyn\RoslynDeepDive.Companion.Roslyn.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,25 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+
+[*.{csproj,props,targets,json,yaml,yml}]
+indent_size = 2
+
+[*.cs]
+indent_size = 4
+dotnet_sort_system_directives_first = true
+csharp_style_namespace_declarations = file_scoped:warning
+
+# The companion labs intentionally use top-level statements and global helper
+# types so the example stays in one readable file.
+dotnet_diagnostic.CA1050.severity = none
+
+# Keep the specific redundant-code suggestions from returning.
+dotnet_diagnostic.IDE0004.severity = warning
+dotnet_diagnostic.IDE0047.severity = warning
+dotnet_diagnostic.IDE0059.severity = warning

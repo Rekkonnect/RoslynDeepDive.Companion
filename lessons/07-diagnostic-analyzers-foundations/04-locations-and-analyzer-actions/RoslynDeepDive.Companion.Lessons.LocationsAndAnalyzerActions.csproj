@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>RoslynDeepDive.Companion.Lessons.LocationsAndAnalyzerActions</RootNamespace>
+    <!-- This lab hosts an analyzer in a console process; it is not a shipped compiler extension. -->
+    <NoWarn>$(NoWarn);RS1041;RS1036;RS2008</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Shared\RoslynDeepDive.Companion.Roslyn\RoslynDeepDive.Companion.Roslyn.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>RoslynDeepDive.Companion.Shared</RootNamespace>
+  </PropertyGroup>
+</Project>

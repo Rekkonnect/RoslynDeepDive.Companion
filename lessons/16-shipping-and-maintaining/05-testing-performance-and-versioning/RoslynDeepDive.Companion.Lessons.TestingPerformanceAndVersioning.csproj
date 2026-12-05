@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>RoslynDeepDive.Companion.Lessons.TestingPerformanceAndVersioning</RootNamespace>
+    <!-- The lab creates a diagnostic descriptor for its report, but it is not an
+         analyzer project. Release tracking is discussed in the lab output. -->
+    <NoWarn>$(NoWarn);RS2008</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Shared\RoslynDeepDive.Companion.Roslyn\RoslynDeepDive.Companion.Roslyn.csproj" />
+  </ItemGroup>
+</Project>

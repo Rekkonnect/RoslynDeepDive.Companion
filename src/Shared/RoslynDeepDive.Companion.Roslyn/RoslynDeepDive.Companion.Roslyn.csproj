@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>RoslynDeepDive.Companion.Roslyn</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Basic.Reference.Assemblies.Net110" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RoslynDeepDive.Companion.Shared\RoslynDeepDive.Companion.Shared.csproj" />
+  </ItemGroup>
+</Project>

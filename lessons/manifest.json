@@ -1,0 +1,1018 @@
+{
+  "generatedFrom": "roslyn/course",
+  "lessonCount": 90,
+  "chapters": [
+    {
+      "number": 1,
+      "folder": "01-introduction",
+      "name": "Introduction",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-introduction-to-roslyn",
+          "name": "Introduction to Roslyn",
+          "key": "lesson-1",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.IntroductionToRoslyn",
+          "path": "lessons/01-introduction/01-introduction-to-roslyn",
+          "scenario": "Read one C# file as syntax and semantics."
+        },
+        {
+          "number": 2,
+          "folder": "02-syntax-and-semantics",
+          "name": "Syntax and Semantics",
+          "key": "lesson-2",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.SyntaxAndSemantics",
+          "path": "lessons/01-introduction/02-syntax-and-semantics",
+          "scenario": "Compare var and explicit int: different syntax, same type."
+        },
+        {
+          "number": 3,
+          "folder": "03-the-roslyn-tooling-landscape",
+          "name": "The Roslyn Tooling Landscape",
+          "key": "roslyn-landscape-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.ToolingLandscape",
+          "path": "lessons/01-introduction/03-the-roslyn-tooling-landscape",
+          "scenario": "Map each tool category to when it runs and what it produces."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "folder": "02-compiler-lifetime",
+      "name": "The Compiler Lifetime",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-the-compiler-is-alive",
+          "name": "The Compiler is Alive",
+          "key": "compiler-lifetime-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.TheCompilerIsAlive",
+          "path": "lessons/02-compiler-lifetime/01-the-compiler-is-alive",
+          "scenario": "follow a small ledger project through three edits. The first snapshot contains a call to a method that does not exist; the next edit fixes the call, and the third adds a capability. Each edit produces a new compilation instead of mutating the previous one."
+        },
+        {
+          "number": 2,
+          "folder": "02-compilation-snapshots",
+          "name": "Compilation Snapshots",
+          "key": "compilation-snapshots-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.CompilationSnapshots",
+          "path": "lessons/02-compiler-lifetime/02-compilation-snapshots",
+          "scenario": "model a two-project solution where `Reporting` references `Contracts` through an in-memory metadata reference. Rename a property in `Contracts`, then observe that the existing `Reporting` snapshot keeps binding the old name while a new `Reporting` snapshot sees the new contract."
+        },
+        {
+          "number": 3,
+          "folder": "03-the-compilation-pipeline",
+          "name": "The Compilation Pipeline",
+          "key": "compilation-pipeline-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.TheCompilationPipeline",
+          "path": "lessons/02-compiler-lifetime/03-the-compilation-pipeline",
+          "scenario": "walk a pricing snippet through the public stages of a build: parse, declare, bind, generate (by adding a second tree), lower, and emit. The generated tree adds a synchronous method and an async method to the same partial class."
+        },
+        {
+          "number": 4,
+          "folder": "04-lowering",
+          "name": "Lowering",
+          "key": "lowering-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.Lowering",
+          "path": "lessons/02-compiler-lifetime/04-lowering",
+          "scenario": "compile a small telemetry class that uses `async`, `yield return` and a capturing lambda. Lowering has no public API, so the lab emits the assembly, loads it, and inspects the types and method bodies the compiler actually produced."
+        },
+        {
+          "number": 5,
+          "folder": "05-from-il-to-the-jit",
+          "name": "From IL to the JIT",
+          "key": "il-to-jit-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.FromIlToTheJit",
+          "path": "lessons/02-compiler-lifetime/05-from-il-to-the-jit",
+          "scenario": "compile a portable postage calculator with Roslyn, load the emitted assembly, and inspect the boundary between compiler and runtime. Roslyn writes IL and metadata; the JIT produces native code when the method is prepared."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "folder": "03-syntax-trees",
+      "name": "Syntax Trees and Red-Green Architecture",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-from-source-text-to-a-syntax-tree",
+          "name": "From Source Text to a Syntax Tree",
+          "key": "syntax-tree-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.FromSourceTextToASyntaxTree",
+          "path": "lessons/03-syntax-trees/01-from-source-text-to-a-syntax-tree",
+          "scenario": "parse a small build-plan file and inspect the tree the parser built. Then parse an incomplete fragment, the kind an editor sees while the user is still typing, and confirm that a usable tree still comes back."
+        },
+        {
+          "number": 2,
+          "folder": "02-red-green-architecture",
+          "name": "Red-Green Architecture",
+          "key": "red-green-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.RedGreenArchitecture",
+          "path": "lessons/03-syntax-trees/02-red-green-architecture",
+          "scenario": "look at the same syntax tree twice. The red wrappers are cached, so the root and a class node come back as the same instances. Parsing the same text again produces a new tree with new wrappers, though the syntax is equivalent."
+        },
+        {
+          "number": 3,
+          "folder": "03-tokens-trivia-and-the-shape-of-code",
+          "name": "Tokens, Trivia and the Shape of Code",
+          "key": "trivia-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.TokensTriviaAndTheShapeOfCode",
+          "path": "lessons/03-syntax-trees/03-tokens-trivia-and-the-shape-of-code",
+          "scenario": "inspect a feature-flagged configuration class that contains line comments, a documentation comment, block comments and a `#if`/`#else`/`#endif` directive. The code's meaning is small; most of the file is trivia."
+        },
+        {
+          "number": 4,
+          "folder": "04-navigating-red-nodes",
+          "name": "Navigating Red Nodes",
+          "key": "red-nodes-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.NavigatingRedNodes",
+          "path": "lessons/03-syntax-trees/04-navigating-red-nodes",
+          "scenario": "a refactoring assistant asks what is under the caret. The source has a caret marker before the `total` identifier; the lab removes the marker, parses the text, and navigates from the token to its parent chain."
+        },
+        {
+          "number": 5,
+          "folder": "05-decomposing-a-csharp-snippet",
+          "name": "Decomposing a C# Snippet",
+          "key": "ast-decomposition-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.DecomposingACSharpSnippet",
+          "path": "lessons/03-syntax-trees/05-decomposing-a-csharp-snippet",
+          "scenario": "turn a small orders file into a review digest. The lab prints counts for the whole tree and then a compact, indented outline of the declarations and control-flow statements, with each node's source position."
+        },
+        {
+          "number": 6,
+          "folder": "06-visitors-and-walkers",
+          "name": "Visitors and Walkers",
+          "key": "visitors-walkers-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.VisitorsAndWalkers",
+          "path": "lessons/03-syntax-trees/06-visitors-and-walkers",
+          "scenario": "find every invocation in a small notifier, three ways: a manual `DescendantNodes` query, a walker, and a visitor. One invocation sits inside a lambda, so a walker that stops at lambda bodies sees fewer calls."
+        },
+        {
+          "number": 7,
+          "folder": "07-syntax-visitors",
+          "name": "Syntax Visitors: One Method per Node",
+          "key": "syntax-visitor-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.SyntaxVisitors",
+          "path": "lessons/03-syntax-trees/07-syntax-visitors",
+          "scenario": "build a canonical fingerprint for expressions, the way a duplicate detection tool might compare two code fragments. A generic syntax visitor gives each node type its own method and composes the result from the children."
+        },
+        {
+          "number": 8,
+          "folder": "08-syntax-walkers",
+          "name": "Syntax Walkers: Traversal You Can Steer",
+          "key": "syntax-walker-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.SyntaxWalkers",
+          "path": "lessons/03-syntax-trees/08-syntax-walkers",
+          "scenario": "audit the return paths of a pricing class. A walker collects returns for each method, but stops at lambdas and local functions because their returns belong to those deferred bodies, not to the surrounding method."
+        },
+        {
+          "number": 9,
+          "folder": "09-syntax-rewriters",
+          "name": "Syntax Rewriters: Building the Next Tree",
+          "key": "syntax-rewriter-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.SyntaxRewriters",
+          "path": "lessons/03-syntax-trees/09-syntax-rewriters",
+          "scenario": "migrate a validator's null checks from `== null` and `!= null` to the pattern forms `is null` and `is not null`. The rewriter runs bottom-up, replaces each matching binary expression, and leaves the original tree untouched."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "folder": "04-semantic-models-and-symbols",
+      "name": "Semantic Models and Symbols",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-the-semantic-model",
+          "name": "The Semantic Model",
+          "key": "semantic-model-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.TheSemanticModel",
+          "path": "lessons/04-semantic-models-and-symbols/01-the-semantic-model",
+          "scenario": "a review helper prints what the compiler inferred for each `var` in a checkout calculation, then asks the model what a property, a constant and a binary expression mean."
+        },
+        {
+          "number": 2,
+          "folder": "02-binding-and-overload-resolution",
+          "name": "Binding and Overload Resolution",
+          "key": "binding-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.BindingAndOverloadResolution",
+          "path": "lessons/04-semantic-models-and-symbols/02-binding-and-overload-resolution",
+          "scenario": "a review helper audits calls to a rate-card formatter and asks the semantic model which overload each argument list selected, including a call that does not bind."
+        },
+        {
+          "number": 3,
+          "folder": "03-symbols-and-their-kinds",
+          "name": "Symbols and Their Kinds",
+          "key": "symbols-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.SymbolsAndTheirKinds",
+          "path": "lessons/04-semantic-models-and-symbols/03-symbols-and-their-kinds",
+          "scenario": "a documentation helper builds an index of everything a billing file declares, so a reviewer can see the symbol kind behind each declaration node."
+        },
+        {
+          "number": 4,
+          "folder": "04-range-variables",
+          "name": "Range Variables",
+          "key": "range-variables-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.RangeVariables",
+          "path": "lessons/04-semantic-models-and-symbols/04-range-variables",
+          "scenario": "a report helper explains each variable introduced by a LINQ query and asks the semantic model what type it has at every place it is used."
+        },
+        {
+          "number": 5,
+          "folder": "05-method-like-symbols",
+          "name": "Method-Like Symbols",
+          "key": "method-kinds-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.MethodLikeSymbols",
+          "path": "lessons/04-semantic-models-and-symbols/05-method-like-symbols",
+          "scenario": "a geometry library is documenting every callable it exposes. The helper prints the `MethodKind`, metadata name and extension status for a constructor, an accessor, an operator, a conversion, a local function and an extension method."
+        },
+        {
+          "number": 6,
+          "folder": "06-symbol-visitors",
+          "name": "Symbol Visitors: Reading Declarations",
+          "key": "symbol-visitor-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.SymbolVisitors",
+          "path": "lessons/04-semantic-models-and-symbols/06-symbol-visitors",
+          "scenario": "an API digest lists the public surface of a settings type and its base type for a release note."
+        },
+        {
+          "number": 7,
+          "folder": "07-operation-visitors",
+          "name": "Operation Visitors: Reading One Bound Node",
+          "key": "operation-visitor-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.OperationVisitors",
+          "path": "lessons/04-semantic-models-and-symbols/07-operation-visitors",
+          "scenario": "a rule-engine debugger classifies the expression that powers each rule, so an author can see the bound kind instead of the text."
+        },
+        {
+          "number": 8,
+          "folder": "08-operation-walkers",
+          "name": "Operation Walkers: Following Calls Through a Body",
+          "key": "operation-walker-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.OperationWalkers",
+          "path": "lessons/04-semantic-models-and-symbols/08-operation-walkers",
+          "scenario": "an allocation and call audit for a pricing method, so a reviewer can see everything a body contains before it runs."
+        },
+        {
+          "number": 9,
+          "folder": "09-target-typing-and-syntax-sugar",
+          "name": "Target Typing and Syntax Sugar",
+          "key": "target-typing-sugar-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.TargetTypingAndSyntaxSugar",
+          "path": "lessons/04-semantic-models-and-symbols/09-target-typing-and-syntax-sugar",
+          "scenario": "a modernization review prints what the compiler supplies to the target-typed and sugar-heavy lines of a settings loader."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "folder": "05-workspaces-and-ide-services",
+      "name": "Workspaces and Editing",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-the-workspace-model",
+          "name": "The Workspace Model",
+          "key": "workspace-model-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.TheWorkspaceModel",
+          "path": "lessons/05-workspaces-and-ide-services/01-the-workspace-model",
+          "scenario": "a scratchpad host adds a second file and demonstrates the difference between an edited solution value and the workspace's live state."
+        },
+        {
+          "number": 2,
+          "folder": "02-solutions-projects-and-documents",
+          "name": "Solutions, Projects and Documents",
+          "key": "solution-model-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.SolutionsProjectsAndDocuments",
+          "path": "lessons/05-workspaces-and-ide-services/02-solutions-projects-and-documents",
+          "scenario": "a build doctor explains why an app project cannot see a pricing project that lives in the same solution, then adds the missing project reference."
+        },
+        {
+          "number": 3,
+          "folder": "03-renaming-across-documents",
+          "name": "The Solution Editor",
+          "key": "solution-editor-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.TheSolutionEditor",
+          "path": "lessons/05-workspaces-and-ide-services/03-renaming-across-documents",
+          "scenario": "two reports repeat `subtotal * 0.2m`. One `SolutionEditor` adds a `CalculateTax` method to `Shared` and replaces both occurrences across the documents."
+        },
+        {
+          "number": 4,
+          "folder": "04-editing-a-syntax-root",
+          "name": "Editing a Syntax Root",
+          "key": "syntax-editor-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.EditingASyntaxRoot",
+          "path": "lessons/05-workspaces-and-ide-services/04-editing-a-syntax-root",
+          "scenario": "a scaffold tool turns a stub `Worker` class into a runnable one: remove a legacy field, replace an empty method body, and insert a `Stop` method after the last surviving method."
+        },
+        {
+          "number": 5,
+          "folder": "05-generating-members",
+          "name": "Generating Members",
+          "key": "document-editor-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.GeneratingMembers",
+          "path": "lessons/05-workspaces-and-ide-services/05-generating-members",
+          "scenario": "a telemetry scaffolder adds a private counter field and a public `Report` method to a metrics class, so the author never writes the declaration text by hand."
+        },
+        {
+          "number": 6,
+          "folder": "06-editing-symbol-declarations",
+          "name": "Editing Every Declaration",
+          "key": "symbol-editor-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.EditingSymbolDeclarations",
+          "path": "lessons/05-workspaces-and-ide-services/06-editing-symbol-declarations",
+          "scenario": "an API-cleanup tool hides a legacy partial type from IntelliSense by adding `[EditorBrowsable(Never)]` to every file that declares it."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "folder": "06-ide-services",
+      "name": "IDE Services",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-lsp-and-the-ide-services",
+          "name": "LSP and the IDE Services",
+          "key": "lsp-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.LspAndTheIdeServices",
+          "path": "lessons/06-ide-services/01-lsp-and-the-ide-services",
+          "scenario": "a dispatcher service models the requests a language server receives for a small fleet of vehicles. It answers definition, references, implementations, hover and semantic-token requests from one in-memory workspace."
+        },
+        {
+          "number": 2,
+          "folder": "02-classification-and-semantic-highlighting",
+          "name": "Classification and Semantic Highlighting",
+          "key": "classification-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.ClassificationAndSemanticHighlighting",
+          "path": "lessons/06-ide-services/02-classification-and-semantic-highlighting",
+          "scenario": "an invoice formatter has a type, a method, a parameter, a local, a string literal and a number. The lab asks the classification service what each span means, then prints the raw token kind next to the returned category."
+        },
+        {
+          "number": 3,
+          "folder": "03-navigation-and-quick-info",
+          "name": "Navigation and Quick Info",
+          "key": "navigation-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.NavigationAndQuickInfo",
+          "path": "lessons/06-ide-services/03-navigation-and-quick-info",
+          "scenario": "a monitoring application has one `IProbe` interface and two implementations. The lab puts a caret on the interface declaration, on a call to `Read`, and on `Console`, then asks the same navigation services the editor uses."
+        },
+        {
+          "number": 4,
+          "folder": "04-classification-and-navigation",
+          "name": "Classification and Navigation",
+          "key": "classification-navigation-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.ClassificationAndNavigation",
+          "path": "lessons/06-ide-services/04-classification-and-navigation",
+          "scenario": "a partial `RouteTable` is declared twice and used by a small router. The lab puts a caret on the class name, on a call to `Add`, and on `Console`, then combines the classification and navigation answers for each caret."
+        },
+        {
+          "number": 5,
+          "folder": "05-renaming-symbols",
+          "name": "Renaming Symbols",
+          "key": "renaming-symbols-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.RenamingSymbols",
+          "path": "lessons/06-ide-services/05-renaming-symbols",
+          "scenario": "a billing service has an `Invoice` type used in a field access, an object creation, a comment and a string. `Renamer` changes the type and every binding to `Statement`, including the comment and the string because the options ask for them."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "folder": "07-diagnostic-analyzers-foundations",
+      "name": "Diagnostic Analyzers: Foundations",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-the-analyzer-model",
+          "name": "The Analyzer Model",
+          "key": "analyzer-model-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.TheAnalyzerModel",
+          "path": "lessons/07-diagnostic-analyzers-foundations/01-the-analyzer-model",
+          "scenario": "a slot picker switches on an hour without a `default` arm. The lab builds the smallest possible analyzer for that rule and then shows the three pieces the driver needs: the descriptor, the registrations in `Initialize`, and `CompilationWithAnalyzers`."
+        },
+        {
+          "number": 2,
+          "folder": "02-async-void-your-first-syntax-rule",
+          "name": "Async Void: Your First Syntax Rule",
+          "key": "async-void-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.AsyncVoidYourFirstSyntaxRule",
+          "path": "lessons/07-diagnostic-analyzers-foundations/02-async-void-your-first-syntax-rule",
+          "scenario": "a media transcoder has one async void method, one async void local function, and two methods that are fine. The lab implements the first syntax rule as a real analyzer and runs it in process."
+        },
+        {
+          "number": 3,
+          "folder": "03-diagnostics-descriptors-and-initialization",
+          "name": "Diagnostics, Descriptors and Initialization",
+          "key": "analyzer-descriptor-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.DiagnosticsDescriptorsAndInitialization",
+          "path": "lessons/07-diagnostic-analyzers-foundations/03-diagnostics-descriptors-and-initialization",
+          "scenario": "an account posts while holding `lock (this)`, a lock target that callers can also acquire. The lab defines one rule for that mistake, prints its descriptor, and runs the same analyzer twice: once skipping generated code and once analyzing it."
+        },
+        {
+          "number": 4,
+          "folder": "04-locations-and-analyzer-actions",
+          "name": "Locations and Analyzer Actions",
+          "key": "analyzer-actions-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.LocationsAndAnalyzerActions",
+          "path": "lessons/07-diagnostic-analyzers-foundations/04-locations-and-analyzer-actions",
+          "scenario": "a payment client catches an `HttpRequestException` and rethrows the caught object, which resets the stack trace. A second method uses `throw;` correctly. The analyzer registers one syntax-node action and reports at the `throw` keyword."
+        },
+        {
+          "number": 5,
+          "folder": "05-the-shape-of-a-rule",
+          "name": "The Shape of a Rule",
+          "key": "rule-shape-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.TheShapeOfARule",
+          "path": "lessons/07-diagnostic-analyzers-foundations/05-the-shape-of-a-rule",
+          "scenario": "one naming rule says a parameter named `cancellationToken` must have type `CancellationToken`. The lab implements that same rule three times: from token text, from a bound parameter symbol, and from a parameter-reference operation."
+        },
+        {
+          "number": 6,
+          "folder": "06-testing-an-analyzer",
+          "name": "Testing an Analyzer",
+          "key": "testing-analyzer-quiz-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.TestingAnAnalyzer",
+          "path": "lessons/07-diagnostic-analyzers-foundations/06-testing-an-analyzer",
+          "scenario": "a small in-process harness tests an empty-catch analyzer with three cases: an empty catch, a handled catch, and a comment-only catch that is still empty of statements. Each case marks its expected span with `[|` and `|]`, the same convention the Roslyn testing packages use."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "folder": "08-diagnostic-analyzers-semantics-and-performance",
+      "name": "Diagnostic Analyzers: Semantics and Performance",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-the-semantic-check-task-naming",
+          "name": "The Semantic Check: Awaitable Naming",
+          "key": "task-naming-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.TheSemanticCheckTaskNaming",
+          "path": "lessons/08-diagnostic-analyzers-semantics-and-performance/01-the-semantic-check-task-naming",
+          "scenario": "a job runner returns `Task`, `ValueTask<T>`, a custom awaitable with an instance `GetAwaiter`, a custom awaitable with an extension `GetAwaiter`, and a type from another namespace that happens to be named `Task`. The lab checks the awaitable pattern on each bound return type and flags the methods whose names do not end in `Async`."
+        },
+        {
+          "number": 2,
+          "folder": "02-the-complete-analyzer",
+          "name": "The Complete Analyzer",
+          "key": "complete-analyzer-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.TheCompleteAnalyzer",
+          "path": "lessons/08-diagnostic-analyzers-semantics-and-performance/02-the-complete-analyzer",
+          "scenario": "a feed pump has an async void start method, a `Task`-returning method without the `Async` suffix, and several methods that are fine. One callback resolves the method symbol once and feeds two rule methods."
+        },
+        {
+          "number": 3,
+          "folder": "03-analyzer-rules-from-the-roslyn-team",
+          "name": "Analyzer Rules from the Roslyn Team",
+          "key": "analyzer-rules-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.AnalyzerRulesFromTheRoslynTeam",
+          "path": "lessons/08-diagnostic-analyzers-semantics-and-performance/03-analyzer-rules-from-the-roslyn-team",
+          "scenario": "three small demonstrations of the Roslyn team's analyzer guidance: report at the smallest useful span, treat compilations and symbols as immutable snapshots, and filter cheap syntax before binding."
+        },
+        {
+          "number": 4,
+          "folder": "04-symbol-actions-and-operation-analysis",
+          "name": "Symbol Actions and Operation Analysis",
+          "key": "symbol-actions-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.SymbolActionsAndOperationAnalysis",
+          "path": "lessons/08-diagnostic-analyzers-semantics-and-performance/04-symbol-actions-and-operation-analysis",
+          "scenario": "a cleanup worker has a mutable static field and calls `GC.Collect()` with no arguments. The lab uses one symbol action for the field rule and one operation action for the call rule."
+        },
+        {
+          "number": 5,
+          "folder": "05-analyzer-performance-and-configuration",
+          "name": "Analyzer Performance and Configuration",
+          "key": "analyzer-performance-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.AnalyzerPerformanceAndConfiguration",
+          "path": "lessons/08-diagnostic-analyzers-semantics-and-performance/05-analyzer-performance-and-configuration",
+          "scenario": "a payload reader calls `int.Parse` twice and has three other invocations. The lab runs the same rule two ways: a version that binds every invocation, and a version that filters on the simple name `Parse` first. Then it runs the filtered version with generated-code analysis off and on."
+        },
+        {
+          "number": 6,
+          "folder": "06-additional-files",
+          "name": "Additional Files as Configuration",
+          "key": "additional-files-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.AdditionalFiles",
+          "path": "lessons/08-diagnostic-analyzers-semantics-and-performance/06-additional-files",
+          "scenario": "a platform team reserves a few names for its public API. The list lives in `forbidden-api.txt`, supplied to the analyzer as an `AdditionalText`. The analyzer reads it once, then reports public types and ordinary public methods whose names appear in the list."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "folder": "09-diagnostic-suppressors",
+      "name": "Diagnostic Suppressors",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-suppression-vs-configuration",
+          "name": "Suppression vs Configuration",
+          "key": "suppression-model-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.SuppressionVsConfiguration",
+          "path": "lessons/09-diagnostic-suppressors/01-suppression-vs-configuration",
+          "scenario": "a concurrency analyzer flags every blocking wait on a task. A report queue blocks on purpose while it drains during shutdown. The lab compares two ways to make that report go away: a suppressor that removes one occurrence and records a justification, and compilation configuration that turns the rule off for the whole compilation."
+        },
+        {
+          "number": 2,
+          "folder": "02-suppression-descriptor-and-the-derived-rule",
+          "name": "SuppressionDescriptor and the Derived Rule",
+          "key": "suppression-descriptor-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.SuppressionDescriptorAndTheDerivedRule",
+          "path": "lessons/09-diagnostic-suppressors/02-suppression-descriptor-and-the-derived-rule",
+          "scenario": "an API-surface analyzer reports missing documentation on public methods. A suppressor declares which diagnostics it can remove: it may suppress the missing-documentation report on an override, because the override inherits the documentation contract from its base declaration. The lab prints the descriptor itself and the suppression record the driver keeps."
+        },
+        {
+          "number": 3,
+          "folder": "03-writing-a-suppressor",
+          "name": "Writing a Suppressor",
+          "key": "suppressor-exercise-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.WritingASuppressor",
+          "path": "lessons/09-diagnostic-suppressors/03-writing-a-suppressor",
+          "scenario": "an analyzer flags every `Thread.Sleep` call. A retry policy is the one place where blocking is deliberate, and its `Execute` method is marked with `[RetryBackoff(200)]`. The suppressor removes the report there and leaves every other sleep alone."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "folder": "10-code-fixes",
+      "name": "Code Fixes",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-from-diagnostic-to-code-fix",
+          "name": "From Diagnostic to Code Fix",
+          "key": "code-fix-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.FromDiagnosticToCodeFix",
+          "path": "lessons/10-code-fixes/01-from-diagnostic-to-code-fix",
+          "scenario": "an analyzer reports a fully qualified framework type such as `System.String` and suggests the C# keyword. A code fix provider turns each diagnostic into a `CodeAction` that replaces the qualified name with `string` or `int` while keeping the surrounding trivia."
+        },
+        {
+          "number": 2,
+          "folder": "02-code-actions-and-document-edits",
+          "name": "Code Actions and Document Edits",
+          "key": "code-action-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.CodeActionsAndDocumentEdits",
+          "path": "lessons/10-code-fixes/02-code-actions-and-document-edits",
+          "scenario": "a style analyzer reports an explicit array creation with an initializer in a field. The code fix replaces that one expression with a C# collection expression, leaving the field, its comment and the rest of the document alone."
+        },
+        {
+          "number": 3,
+          "folder": "03-fix-all-and-equivalence-keys",
+          "name": "Fix All and Equivalence Keys",
+          "key": "fix-all-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.FixAllAndEquivalenceKeys",
+          "path": "lessons/10-code-fixes/03-fix-all-and-equivalence-keys",
+          "scenario": "a style analyzer reports every `var` local that has an initializer. The code fix replaces `var` with the type the semantic model infers. The lab runs the fix through `BatchFixer` for all diagnostics in the document, then asks for a fix-all with a different equivalence key."
+        },
+        {
+          "number": 4,
+          "folder": "04-document-based-fix-all",
+          "name": "Document-Based Fix All",
+          "key": "document-fix-all-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.DocumentBasedFixAll",
+          "path": "lessons/10-code-fixes/04-document-based-fix-all",
+          "scenario": "a design rule wants classes sealed unless they are abstract, static, or already sealed. The project has three documents: two contain candidate classes and one contains only an interface. A document-based fix-all provider seals the candidates in one pass per document."
+        },
+        {
+          "number": 5,
+          "folder": "05-custom-fix-all-provider",
+          "name": "A Custom Fix All Provider",
+          "key": "custom-fix-all-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.CustomFixAllProvider",
+          "path": "lessons/10-code-fixes/05-custom-fix-all-provider",
+          "scenario": "a style rule wants braces around every `using` body. One document contains two nested single-statement `using` statements; another has one simple body and one already braced body. A custom fix-all annotates every target `using` statement, then rewrites each document once. The nested edit and the outer edit compose correctly."
+        },
+        {
+          "number": 6,
+          "folder": "06-a-multi-step-code-fix",
+          "name": "A Multi-Step Code Fix",
+          "key": "code-fix-multi-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.AMultiStepCodeFix",
+          "path": "lessons/10-code-fixes/06-a-multi-step-code-fix",
+          "scenario": "two methods return `true` from one branch of an `if`/`else` and `false` from the other. The fix replaces the whole `if` statement with a single `return` of the condition, negating it when the branches are reversed."
+        },
+        {
+          "number": 7,
+          "folder": "07-testing-a-code-fix",
+          "name": "Testing a Code Fix",
+          "key": "testing-fixes-quiz-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.TestingACodeFix",
+          "path": "lessons/10-code-fixes/07-testing-a-code-fix",
+          "scenario": "a small analyzer reports comparisons between a boolean and a literal (`flag == true`, `flag == false`). The code fix simplifies them. The lab runs the analyzer and the fix in process and compares the changed text with an expected source, exactly as a code-fix test does."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "folder": "11-code-refactorings",
+      "name": "Code Refactorings",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-refactoring-vs-code-fix",
+          "name": "Refactoring vs Code Fix",
+          "key": "refactoring-model-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.RefactoringVsCodeFix",
+          "path": "lessons/11-code-refactorings/01-refactoring-vs-code-fix",
+          "scenario": "two snippets make the trigger difference concrete. Snippet A reads `DateTime.Now`, so an analyzer reports a diagnostic and a code fix offers `DateTime.UtcNow`. Snippet B is valid code that allocates an empty `List<string>`; no analyzer reports anything, but a refactoring offers a collection expression."
+        },
+        {
+          "number": 2,
+          "folder": "02-coderefactoringprovider",
+          "name": "CodeRefactoringProvider",
+          "key": "refactoring-provider-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.Coderefactoringprovider",
+          "path": "lessons/11-code-refactorings/02-coderefactoringprovider",
+          "scenario": "a `Where` lambda uses a block only to return one expression. A refactoring provider finds the lambda under the caret and offers the expression-bodied form. It registers nothing for a lambda whose block has more than one statement."
+        },
+        {
+          "number": 3,
+          "folder": "03-a-refactoring-exercise",
+          "name": "A Refactoring Exercise",
+          "key": "refactoring-exercise-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.ARefactoringExercise",
+          "path": "lessons/11-code-refactorings/03-a-refactoring-exercise",
+          "scenario": "an outer `if` contains only another `if`, and neither has an `else`. The two conditions can be combined with `&&`, keeping the inner body. The refactoring is offered on the outer `if`; it registers nothing when the pattern does not hold."
+        },
+        {
+          "number": 4,
+          "folder": "04-testing-a-refactoring",
+          "name": "Testing a Refactoring",
+          "key": "testing-refactoring-quiz-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.TestingARefactoring",
+          "path": "lessons/11-code-refactorings/04-testing-a-refactoring",
+          "scenario": "a library refactoring adds `ConfigureAwait(false)` to an awaited call. The lab runs it in process, compares the whole changed text with the expected source, and includes a negative case where the await is already configured and the provider must offer nothing."
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "folder": "12-generators-foundations",
+      "name": "Incremental Source Generators: Foundations",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-your-first-incremental-generator",
+          "name": "Your First Incremental Generator",
+          "key": "generator-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.YourFirstIncrementalGenerator",
+          "path": "lessons/12-generators-foundations/01-your-first-incremental-generator",
+          "scenario": "a ticket system declares several enums. A generator walks the enum declarations and emits a small catalog type for each one, so the rest of the application can list status names without reflection."
+        },
+        {
+          "number": 2,
+          "folder": "02-generated-code-rebinds-the-program",
+          "name": "Generated Code Rebinds the Program",
+          "key": "generated-rebind-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.GeneratedCodeRebindsTheProgram",
+          "path": "lessons/12-generators-foundations/02-generated-code-rebinds-the-program",
+          "scenario": "a checkout method calls a `Metrics` type that does not exist yet. A generator checks the incoming compilation, sees the missing type, and adds it. The lab shows the same program before and after that addition."
+        },
+        {
+          "number": 3,
+          "folder": "03-syntax-providers-and-pipelines",
+          "name": "Syntax Providers and Pipelines",
+          "key": "generator-pipeline-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.SyntaxProvidersAndPipelines",
+          "path": "lessons/12-generators-foundations/03-syntax-providers-and-pipelines",
+          "scenario": "a small order service describes its operations as positional records. The generator turns every command record with at least one parameter into a metadata class the service can inspect at run time."
+        },
+        {
+          "number": 4,
+          "folder": "04-source-output-and-hint-names",
+          "name": "Source Output and Hint Names",
+          "key": "generator-output-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.SourceOutputAndHintNames",
+          "path": "lessons/12-generators-foundations/04-source-output-and-hint-names",
+          "scenario": "a finance library wants an audit marker it can apply to its models. The generator publishes the marker attribute itself in post-initialization output, then reads it back with `ForAttributeWithMetadataName`. A marked partial class receives a generated manifest; a marked non-partial class gets a diagnostic instead."
+        },
+        {
+          "number": 5,
+          "folder": "05-testing-a-generator",
+          "name": "Testing a Generator",
+          "key": "generator-testing-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.TestingAGenerator",
+          "path": "lessons/12-generators-foundations/05-testing-a-generator",
+          "scenario": "a service catalog generator runs against three small inputs. The lab is a hand-rolled test harness: each case records the hint name and the exact text the generator must produce, then compares the real output with that record."
+        },
+        {
+          "number": 6,
+          "folder": "06-testing-generator-output",
+          "name": "Testing Generator Output",
+          "key": "testing-generator-quiz-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.TestingGeneratorOutput",
+          "path": "lessons/12-generators-foundations/06-testing-generator-output",
+          "scenario": "a generator emits a summary class for each `*Snapshot` type. This lab records what the generated file must be — hint name, exact text and checksum algorithm — and compares the real output against that record."
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "folder": "13-generators-advanced",
+      "name": "Incremental Source Generators: Advanced",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-incrementality-collect-and-language-version",
+          "name": "Incrementality, .Collect and Language Version",
+          "key": "generator-performance-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.IncrementalityCollectAndLanguageVersion",
+          "path": "lessons/13-generators-advanced/01-incrementality-collect-and-language-version",
+          "scenario": "a generator builds an index of class names. One provider keeps each class as its own value; a second view calls `.Collect()` to get the whole set. The lab runs the same driver over three compilations and reads the tracked step reasons after each edit."
+        },
+        {
+          "number": 2,
+          "folder": "02-symbol-signature-views",
+          "name": "Symbol Signature Views",
+          "key": "symbol-signature-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.SymbolSignatureViews",
+          "path": "lessons/13-generators-advanced/02-symbol-signature-views",
+          "scenario": "an HTTP service exposes endpoint classes. The generator projects each endpoint's public instance methods into a small route constant. The value that travels through the pipeline is an `EndpointView` record, not the `INamedTypeSymbol` the semantic model returned."
+        },
+        {
+          "number": 3,
+          "folder": "03-generator-diagnostics",
+          "name": "Generator Diagnostics",
+          "key": "generator-diagnostics-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.GeneratorDiagnostics",
+          "path": "lessons/13-generators-advanced/03-generator-diagnostics",
+          "scenario": "a configuration library generates metadata for every `*Config` class. The metadata needs a public parameterless constructor, so that is the generator's input contract. A config with only a parameterized constructor gets `CFG001` at its identifier and no generated file."
+        },
+        {
+          "number": 4,
+          "folder": "04-language-version-and-syntax-fallback",
+          "name": "Language Version and Syntax Fallback",
+          "key": "syntax-fallback-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.LanguageVersionAndSyntaxFallback",
+          "path": "lessons/13-generators-advanced/04-language-version-and-syntax-fallback",
+          "scenario": "a generator emits a snapshot type for each state class. It runs four times, once per target language version, and chooses the newest shape the target can parse: a `readonly record struct` under C# 10 or newer, a `readonly struct` with a read-only property under C# 7.3, and a `GEN1002` diagnostic under C# 7.0 where no equivalent exists."
+        },
+        {
+          "number": 5,
+          "folder": "05-testing-incremental-generators",
+          "name": "Testing Incremental Generators",
+          "key": "incremental-testing-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.TestingIncrementalGenerators",
+          "path": "lessons/13-generators-advanced/05-testing-incremental-generators",
+          "scenario": "a widget generator tracks its class-name step as `WidgetNames`. The lab runs three first-edit pairs through the same driver and checks the recorded step reasons: an edit that only changes trivia, a rename, and a newly added class."
+        },
+        {
+          "number": 6,
+          "folder": "06-csharp-15-through-roslyn",
+          "name": "C# 15 Through Roslyn",
+          "key": "csharp15-roslyn-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.CSharp15ThroughRoslyn",
+          "path": "lessons/13-generators-advanced/06-csharp-15-through-roslyn",
+          "scenario": "one source file declares a union, a closed hierarchy and a collection expression with constructor arguments. The lab parses it under C# 14 and C# 15, then reads each construct through the layer where it appears."
+        },
+        {
+          "number": 7,
+          "folder": "07-csharp-15-in-the-compiler-api",
+          "name": "C# 15 in the Compiler API",
+          "key": "csharp15-inspect-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.CSharp15InTheCompilerApi",
+          "path": "lessons/13-generators-advanced/07-csharp-15-in-the-compiler-api",
+          "scenario": "a payment service declares a union result, a closed ledger hierarchy and a collection expression with a capacity argument. The lab reads each feature through the layer where C# 15 exposes it: syntax, symbol, conversion and operation."
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "folder": "14-standalone-tools",
+      "name": "Standalone Tools and Rewriting",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-parse-and-rewrite-source-text",
+          "name": "Parse and Rewrite Source Text",
+          "key": "rewriter-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.ParseAndRewriteSourceText",
+          "path": "lessons/14-standalone-tools/01-parse-and-rewrite-source-text",
+          "scenario": "a standalone migration tool renames a configuration property, `TimeoutMs`, to `TimeoutMilliseconds` in a small options class. The tool parses the file, rewrites the declaration and every use, and prints the resulting tree as text."
+        },
+        {
+          "number": 2,
+          "folder": "02-syntax-transformations-and-formatting",
+          "name": "Syntax Transformations and Formatting",
+          "key": "syntax-transformation-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.SyntaxTransformationsAndFormatting",
+          "path": "lessons/14-standalone-tools/02-syntax-transformations-and-formatting",
+          "scenario": "a method rename in a small invoice calculator, run twice. One rewrite carries the original token's trivia; the other builds a fresh identifier and drops it. The lab prints both results so the difference is visible."
+        },
+        {
+          "number": 3,
+          "folder": "03-sharing-core-tool-libraries",
+          "name": "Sharing Core Tool Libraries",
+          "key": "shared-tooling-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.SharingCoreToolLibraries",
+          "path": "lessons/14-standalone-tools/03-sharing-core-tool-libraries",
+          "scenario": "two standalone tools, a migration CLI and an editor preview, both call the same versioned rewrite library. A third tool carries a copied helper that has already drifted. The lab runs all three over the same options file."
+        },
+        {
+          "number": 4,
+          "folder": "04-escaping-exceptions",
+          "name": "The Raid Boss: Escaping Exceptions",
+          "key": "escaping-exceptions-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.EscapingExceptions",
+          "path": "lessons/14-standalone-tools/04-escaping-exceptions",
+          "scenario": "a payment gateway calls validation, charging, auditing and refund helpers. The lab asks a question that no single Roslyn API answers: which exception types can escape `ProcessPayment`?"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "folder": "15-mixed-language-workspaces",
+      "name": "Mixed-Language Workspaces",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-one-solution-several-languages",
+          "name": "One Solution, Several Languages",
+          "key": "mixed-workspace-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.OneSolutionSeveralLanguages",
+          "path": "lessons/15-mixed-language-workspaces/01-one-solution-several-languages",
+          "scenario": "a solution holds a contracts project and an application project. The application references the contracts project; Roslyn builds one compilation per project and resolves the reference from the other project's output."
+        },
+        {
+          "number": 2,
+          "folder": "02-symbols-across-the-language-boundary",
+          "name": "Symbols Across the Language Boundary",
+          "key": "mixed-symbols-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.SymbolsAcrossTheLanguageBoundary",
+          "path": "lessons/15-mixed-language-workspaces/02-symbols-across-the-language-boundary",
+          "scenario": "a `Pricing.Contracts` assembly is compiled and emitted to an image. A `Storefront` project references that image, and also declares its own `Storefront.Order` type. The lab looks up `Pricing.Contracts.Order` in both compilations and compares the symbols."
+        },
+        {
+          "number": 3,
+          "folder": "03-identifiers-that-change-meaning",
+          "name": "Identifiers That Change Meaning",
+          "key": "mixed-identifiers-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.IdentifiersThatChangeMeaning",
+          "path": "lessons/15-mixed-language-workspaces/03-identifiers-that-change-meaning",
+          "scenario": "a name-migration tool takes identifiers as a Visual Basic project writes them and produces the C# spelling. It models both language rules that matter when a name crosses the boundary:"
+        },
+        {
+          "number": 4,
+          "folder": "04-razor-and-generated-sources",
+          "name": "Razor and Other Generated Sources",
+          "key": "mixed-generated-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.RazorAndGeneratedSources",
+          "path": "lessons/15-mixed-language-workspaces/04-razor-and-generated-sources",
+          "scenario": "a view file, `Dashboard.cshtml`, contains markup and an embedded `@Model.TotalDue` expression. The lab does two things a tool that works on Razor has to understand:"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "folder": "16-shipping-and-maintaining",
+      "name": "Shipping and Maintaining Roslyn Tools",
+      "lessons": [
+        {
+          "number": 1,
+          "folder": "01-practical-tooling-rules",
+          "name": "Practical Tooling Rules",
+          "key": "tooling-rules-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.PracticalToolingRules",
+          "path": "lessons/16-shipping-and-maintaining/01-practical-tooling-rules",
+          "scenario": "a pre-ship audit for a Roslyn tool. The lab checks two rules with the compiler and records four more as architectural choices."
+        },
+        {
+          "number": 2,
+          "folder": "02-packaging-analyzers-and-generators",
+          "name": "Packaging Analyzers and Generators",
+          "key": "packaging-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.PackagingAnalyzersAndGenerators",
+          "path": "lessons/16-shipping-and-maintaining/02-packaging-analyzers-and-generators",
+          "scenario": "a package layout reviewer reads the relative paths inside a `.nupkg` for a SQL-guard analyzer and its release-tracking files. The lab runs the reviewer on a broken layout and on a corrected one."
+        },
+        {
+          "number": 3,
+          "folder": "03-packing-dependencies-by-hand",
+          "name": "Packing Dependencies by Hand",
+          "key": "packaging-manual-01",
+          "type": "Exercise",
+          "project": "RoslynDeepDive.Companion.Lessons.PackingDependenciesByHand",
+          "path": "lessons/16-shipping-and-maintaining/03-packing-dependencies-by-hand",
+          "scenario": "a source generator, `Contoso.KeyGen`, has a transitive package closure. The lab models the restored package graph and computes the set of runtime assets that must be packed under `analyzers/dotnet/cs`, minus what the compiler host already supplies."
+        },
+        {
+          "number": 4,
+          "folder": "04-packing-dependencies-with-a-helper",
+          "name": "Packing Dependencies With a Helper",
+          "key": "packaging-helper-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.PackingDependenciesWithAHelper",
+          "path": "lessons/16-shipping-and-maintaining/04-packing-dependencies-with-a-helper",
+          "scenario": "a reusable MSBuild helper filters the generator project's copy-local set and packs the surviving assemblies under `analyzers/dotnet/cs`. This lab models the helper's selection rules in a plain console program, so the decisions are visible without running MSBuild."
+        },
+        {
+          "number": 5,
+          "folder": "05-testing-performance-and-versioning",
+          "name": "Testing, Performance and Versioning",
+          "key": "maintenance-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.TestingPerformanceAndVersioning",
+          "path": "lessons/16-shipping-and-maintaining/05-testing-performance-and-versioning",
+          "scenario": "a maintenance report for a `DateTime.Now` analyzer. The lab runs the rule over a small scheduler, counts the work the walker did, compares four releases, and checks release tracking."
+        },
+        {
+          "number": 6,
+          "folder": "06-test-fixture-apis",
+          "name": "The Test Fixture APIs",
+          "key": "test-fixtures-01",
+          "type": "Quiz",
+          "project": "RoslynDeepDive.Companion.Lessons.TestFixtureApis",
+          "path": "lessons/16-shipping-and-maintaining/06-test-fixture-apis",
+          "scenario": "a broad-catch analyzer is tested with `CSharpAnalyzerTest<TAnalyzer, DefaultVerifier>`. The lab builds the test state, runs the fixture, and then shows the verifier's failure behavior directly."
+        }
+      ]
+    }
+  ]
+}

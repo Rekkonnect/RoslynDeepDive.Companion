@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>RoslynDeepDive.Companion.Lessons.CustomFixAllProvider</RootNamespace>
+    <!-- Runnable lab assembly: the shipped-analyzer meta-rules do not apply. -->
+    <NoWarn>$(NoWarn);RS1036;RS1038;RS1041;RS2008</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Shared\RoslynDeepDive.Companion.Roslyn\RoslynDeepDive.Companion.Roslyn.csproj" />
+    <ProjectReference Include="..\..\..\src\Shared\RoslynDeepDive.Companion.Workspaces\RoslynDeepDive.Companion.Workspaces.csproj" />
+  </ItemGroup>
+</Project>

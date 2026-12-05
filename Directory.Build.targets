@@ -1,0 +1,7 @@
+<Project>
+  <ItemGroup Condition="$([System.String]::Copy('$(MSBuildProjectDirectory)').StartsWith('$(MSBuildThisFileDirectory)lessons'))">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)src/Analyzers/RoslynDeepDive.Companion.Analyzers/RoslynDeepDive.Companion.Analyzers.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>
